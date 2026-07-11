@@ -1,7 +1,7 @@
-import apply.StaticDaleDB;
+import apply.StaticPartitionStore;
 import refactor.StaticTreeMap;
 import refactor.TreeMap;
-import apply.DaleDB;
+import apply.PartitionStore;
 
 /**
  * Entry point exposing factory methods for the map implementations.
@@ -23,11 +23,11 @@ public class Main {
     }
 
     /**
-     * Creates and returns a new {@link StaticDaleDB} instance.
+     * Creates and returns a new {@link StaticPartitionStore} instance.
      *
-     * @return a new {@link StaticDaleDB} instance
+     * @return a new {@link StaticPartitionStore} instance
      */
-    public static StaticDaleDB getDaleDBInstance() {
-        return new DaleDB();
+    public static StaticPartitionStore getPartitionStoreInstance() {
+        return new PartitionStore();
     }
 }

@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Three independent parts, each in its own package under `src/`:
 - `implement/` — `HashMap<K,V>` using linear probing (`MapEntry` is a helper).
 - `refactor/` — `AVL<T>` and an AVL-backed `TreeMap<K,V>` (`AVLNode`, `TreeMapNode`, `StaticTreeMap` interface).
-- `apply/` — `DaleDB`, an LRU-evicting multi-map built on the two structures above (`DaleRecord`, `StaticDaleDB` interface).
+- `apply/` — `PartitionStore`, an LRU-evicting multi-map built on the two structures above (`PartitionRecord`, `StaticPartitionStore` interface).
 
-`Main.java` sits in the **default (unnamed) package** and wires concrete implementations to the interfaces via two factory methods (`getTreeMapInstance()`, `getDaleDBInstance()`) — update these if implementation classes are renamed or replaced.
+`Main.java` sits in the **default (unnamed) package** and wires concrete implementations to the interfaces via two factory methods (`getTreeMapInstance()`, `getPartitionStoreInstance()`) — update these if implementation classes are renamed or replaced.
 
 ## Build
 
