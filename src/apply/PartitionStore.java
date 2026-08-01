@@ -98,6 +98,26 @@ public class PartitionStore implements StaticPartitionStore {
         return partitionMap.put(time, record);
     }
 
+    /**
+     * Returns whether or not the record exists in the store
+     * @param partition partition key of record
+     * @param timestamp sort key of record
+     * @return true if exists, false if not
+     */
+    public boolean containsRecord(String partition, long timestamp) {
+        TreeMap<Long, PartitionRecord> partitionMap = partitions.getOrDefault(partition, null);
+        if (partitionMap == null) {
+            return false;
+        } else {
+            try {
+                partitionMap.get(timestamp);
+            } catch(NoSuchElementException e) {
+                return false;
+            }
+            return true;
+        }
+    }
+
     @Override
     public PartitionRecord deleteRecord(String partition, long timestamp) {
         if (partition == null) {
